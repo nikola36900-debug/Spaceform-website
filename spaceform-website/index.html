@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPACEFORM — Engineering Beyond Orbit</title>
+  <meta
+    name="description"
+    content="Spaceform architects orbital habitats, autonomous propulsion, and deep-space launch infrastructure—turning interplanetary ambition into flight-ready reality."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-lockup" aria-label="Spaceform Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="1.6" />
+          <ellipse
+            cx="18"
+            cy="18"
+            rx="16"
+            ry="5.5"
+            transform="rotate(-28 18 18)"
+            stroke="#dfc099"
+            stroke-width="1.4"
+          />
+          <circle cx="23.5" cy="11.5" r="2" fill="currentColor" />
+        </svg>
+        <span class="brand-wordmark">SPACEFORM</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#missions" class="nav-link is-active" data-section="missions">
+          <span>MISSIONS</span>
+          <span class="nav-dot" aria-hidden="true"></span>
+        </a>
+        <a href="#systems" class="nav-link" data-section="systems">
+          <span>SYSTEMS</span>
+          <span class="nav-dot" aria-hidden="true"></span>
+        </a>
+        <a href="#telemetry" class="nav-link" data-section="telemetry">
+          <span>TELEMETRY</span>
+          <span class="nav-dot" aria-hidden="true"></span>
+        </a>
+        <a href="#about" class="nav-link" data-section="about">
+          <span>ABOUT</span>
+          <span class="nav-dot" aria-hidden="true"></span>
+        </a>
+        <a href="#contact" class="nav-link" data-section="contact">
+          <span>CONTACT</span>
+          <span class="nav-dot" aria-hidden="true"></span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="auth-slot" id="headerAuthSlot">
+          <button type="button" class="auth-pill" id="headerGoogleBtn">
+            <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M21.8 12.23c0-.7-.06-1.4-.19-2.07H12v3.92h5.5a4.7 4.7 0 0 1-2.04 3.08v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.49Z"
+              />
+              <path
+                fill="currentColor"
+                d="M12 22c2.76 0 5.08-.91 6.77-2.47l-3.3-2.56c-.92.61-2.09.98-3.47.98-2.66 0-4.92-1.8-5.73-4.22H2.86v2.64A10 10 0 0 0 12 22Z"
+              />
+              <path
+                fill="currentColor"
+                d="M6.27 13.73A6.01 6.01 0 0 1 5.95 12c0-.6.11-1.18.32-1.73V7.63H2.86A10 10 0 0 0 2 12c0 1.61.39 3.14 1.07 4.37l3.2-2.64Z"
+              />
+              <path
+                fill="currentColor"
+                d="M12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.07 2.99 14.76 2 12 2A10 10 0 0 0 2.86 7.63l3.41 2.64C7.08 7.85 9.34 6.05 12 6.05Z"
+              />
+            </svg>
+            <span>SIGN IN</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open command menu"
+          aria-expanded="false"
+          aria-controls="commandOverlay"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Command Overlay -->
+  <div class="command-overlay" id="commandOverlay" aria-hidden="true">
+    <div class="command-overlay-inner">
+      <div class="command-header">
+        <span class="eyebrow">ORBITAL DIRECTORY // SF-04</span>
+        <button type="button" class="overlay-close" id="overlayClose" aria-label="Close menu">
+          <span>CLOSE</span>
+          <span class="close-x" aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div class="command-grid">
+        <div class="command-links">
+          <a href="#hero" class="overlay-link" data-close-overlay>
+            <span class="overlay-index">00</span>
+            <span class="overlay-label">Horizon Overview</span>
+          </a>
+          <a href="#missions" class="overlay-link" data-close-overlay>
+            <span class="overlay-index">01</span>
+            <span class="overlay-label">Active Missions</span>
+          </a>
+          <a href="#systems" class="overlay-link" data-close-overlay>
+            <span class="overlay-index">02</span>
+            <span class="overlay-label">Propulsion &amp; Systems</span>
+          </a>
+          <a href="#telemetry" class="overlay-link" data-close-overlay>
+            <span class="overlay-index">03</span>
+            <span class="overlay-label">Telemetry &amp; Readiness</span>
+          </a>
+          <a href="#about" class="overlay-link" data-close-overlay>
+            <span class="overlay-index">04</span>
+            <span class="overlay-label">Architecture Manifesto</span>
+          </a>
+          <a href="#contact" class="overlay-link" data-close-overlay>
+            <span class="overlay-index">05</span>
+            <span class="overlay-label">Payload Inquiry</span>
+          </a>
+        </div>
+
+        <div class="command-meta">
+          <div class="meta-block">
+            <span class="meta-label">NEXT LAUNCH WINDOW</span>
+            <p class="meta-value" id="overlayCountdown">T-14D : 06H : 42M</p>
+            <p class="meta-sub">Vandenberg SLC-4E · 51.6° Inclination</p>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">PROGRAM DISPATCH</span>
+            <p class="meta-value">nikola36900@gmail.com</p>
+            <p class="meta-sub">Hawthorne · Vandenberg · Shackleton Rim</p>
+          </div>
+          <div class="meta-block">
+            <span class="meta-label">CREW IDENTITY</span>
+            <p class="meta-value" id="overlayAuthStatus">Guest Session</p>
+            <p class="meta-sub" id="overlayAuthEmail">Sign in with Google to verify manifest</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-backdrop">
+        <img
+          src="assets/hero-portal.jpg"
+          alt="Monumental titanium launch arch standing over calm reflective water beneath a ringed moon at golden dusk"
+          class="hero-image"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            Engineering<br />
+            beyond <span class="accent-gold">orbit.</span>
+          </h1>
+
+          <div class="hero-divider" aria-hidden="true"></div>
+
+          <p class="hero-description">
+            Spaceform architects orbital habitats, autonomous propulsion, and deep-space launch
+            infrastructure—turning interplanetary ambition into flight-ready reality.
+          </p>
+
+          <a href="#missions" class="cta-circle-link">
+            <span class="cta-circle" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M4 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
+                  stroke="currentColor"
+                  stroke-width="1.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="cta-label">EXPLORE MISSIONS</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="#missions" class="scroll-cue" aria-label="Scroll to active missions">
+        <span class="scroll-text">SCROLL</span>
+        <span class="scroll-line" aria-hidden="true">
+          <span class="scroll-dot"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- Section 01: Missions -->
+    <section class="section section-missions" id="missions">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">01 / ACTIVE PROGRAMS</span>
+            <h2 class="section-title">
+              Architectures for the <span class="accent-gold">next frontier.</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Three flagship vehicles and monolithic structures engineered for enduring human and
+            autonomous presence beyond low Earth orbit.
+          </p>
+        </div>
+
+        <div class="missions-grid">
+          <article class="mission-card reveal" data-mission="aurelia">
+            <div class="mission-media">
+              <img
+                src="assets/mission-habitat.jpg"
+                alt="Aurelia-01 orbital ring habitat beside a brutalist spaceport tower"
+                loading="lazy"
+              />
+              <span class="mission-badge">LEO · 420 KM</span>
+            </div>
+            <div class="mission-body">
+              <div class="mission-meta-row">
+                <span class="mission-code">SF-HAB // 01</span>
+                <span class="mission-status">2027 LAUNCH</span>
+              </div>
+              <h3 class="mission-name">Aurelia-01</h3>
+              <p class="mission-summary">
+                Modular 64-meter centrifugal habitat ring assembled autonomously in orbit for
+                long-duration microgravity and partial-gravity research.
+              </p>
+              <button type="button" class="card-action" data-open-mission="aurelia">
+                <span>INSPECT DOSSIER</span>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="mission-card reveal" data-mission="helios">
+            <div class="mission-media">
+              <img
+                src="assets/mission-propulsion.jpg"
+                alt="Helios-V matte-silver deep-space propulsion vessel hovering above calm twilight sea"
+                loading="lazy"
+              />
+              <span class="mission-badge">CISLUNAR · ISP 410S</span>
+            </div>
+            <div class="mission-body">
+              <div class="mission-meta-row">
+                <span class="mission-code">SF-PRP // 02</span>
+                <span class="mission-status">FLIGHT QUALIFIED</span>
+              </div>
+              <h3 class="mission-name">Helios-V</h3>
+              <p class="mission-summary">
+                Reusable methalox-electric cislunar transfer tug featuring active cryogenic
+                zero-boiloff storage and precision autonomous docking.
+              </p>
+              <button type="button" class="card-action" data-open-mission="helios">
+                <span>INSPECT DOSSIER</span>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="mission-card reveal" data-mission="selena">
+            <div class="mission-media">
+              <img
+                src="assets/mission-lunar.jpg"
+                alt="Selena Gate monumental lunar south-pole optical relay arch on dark basalt crater ridge"
+                loading="lazy"
+              />
+              <span class="mission-badge">SHACKLETON RIM</span>
+            </div>
+            <div class="mission-body">
+              <div class="mission-meta-row">
+                <span class="mission-code">SF-LUN // 03</span>
+                <span class="mission-status">2028 DEPLOY</span>
+              </div>
+              <h3 class="mission-name">Selena Gate</h3>
+              <p class="mission-summary">
+                Sintered-basalt and titanium south-pole power &amp; optical relay monolith beaming
+                continuous solar energy into shadowed lunar craters.
+              </p>
+              <button type="button" class="card-action" data-open-mission="selena">
+                <span>INSPECT DOSSIER</span>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Systems & Orbital Trajectory -->
+    <section class="section section-systems" id="systems">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">02 / ENGINEERING PILLARS</span>
+            <h2 class="section-title">
+              Precision systems built for <span class="accent-gold">deep time.</span>
+            </h2>
+          </div>
+          <p class="section-lead">
+            Select an engineering pillar or orbital regime to inspect flight parameters and
+            propulsion budgets.
+          </p>
+        </div>
+
+        <div class="systems-layout">
+          <div class="pillars-list reveal" role="tablist" aria-label="Core Systems">
+            <button
+              type="button"
+              class="pillar-item is-active"
+              role="tab"
+              aria-selected="true"
+              data-pillar="assembly"
+            >
+              <div class="pillar-top">
+                <span class="pillar-num">01</span>
+                <h3 class="pillar-title">Autonomous Orbital Assembly</h3>
+              </div>
+              <p class="pillar-desc">
+                LiDAR and neuromorphic vision arrays align 12-ton titanium-composite truss segments
+                within 1.5 mm tolerance without EVA intervention.
+              </p>
+              <div class="pillar-specs">
+                <span>DOCKING TOLERANCE: 1.5 MM</span>
+                <span>TRL-8 VERIFIED</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="pillar-item"
+              role="tab"
+              aria-selected="false"
+              data-pillar="propulsion"
+            >
+              <div class="pillar-top">
+                <span class="pillar-num">02</span>
+                <h3 class="pillar-title">Zero-Boiloff Cryo Propulsion</h3>
+              </div>
+              <p class="pillar-desc">
+                Closed-cycle pulse-tube cryocoolers hold liquid methane and oxygen stable for 180+
+                days, enabling multi-leg cislunar staging.
+              </p>
+              <div class="pillar-specs">
+                <span>VACUUM ISP: 410 SEC</span>
+                <span>CHAMBER: 165 BAR</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="pillar-item"
+              role="tab"
+              aria-selected="false"
+              data-pillar="beaming"
+            >
+              <div class="pillar-top">
+                <span class="pillar-num">03</span>
+                <h3 class="pillar-title">Monumental Surface Architecture</h3>
+              </div>
+              <p class="pillar-desc">
+                Microwave-sintered lunar regolith arches shield optical transceivers and 400 kW
+                solar concentrators from micrometeorite flux.
+              </p>
+              <div class="pillar-specs">
+                <span>OPTICAL LINK: 120 GBPS</span>
+                <span>SHIELDING: 2.4 M BASALT</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Interactive Orbital Visualizer -->
+          <div class="orbital-panel reveal">
+            <div class="orbital-panel-header">
+              <span class="eyebrow">TRAJECTORY SIMULATOR</span>
+              <div class="regime-tabs" role="group" aria-label="Orbital Regime">
+                <button type="button" class="regime-btn is-active" data-regime="leo">LEO</button>
+                <button type="button" class="regime-btn" data-regime="geo">GEO</button>
+                <button type="button" class="regime-btn" data-regime="cislunar">CISLUNAR</button>
+              </div>
+            </div>
+
+            <div class="orbital-canvas-wrap">
+              <svg class="orbital-svg" viewBox="0 0 420 300" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="planetGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#dfc099" stop-opacity="0.32" />
+                    <stop offset="65%" stop-color="#2c3a4c" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#0f151d" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="arcGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#dfc099" stop-opacity="0.15" />
+                    <stop offset="50%" stop-color="#dfc099" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#dfc099" stop-opacity="0.2" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Ambient Glow -->
+                <circle cx="150" cy="150" r="130" fill="url(#planetGlow)" />
+
+                <!-- Orbital Rings -->
+                <circle
+                  id="ring-leo"
+                  class="orbit-ring is-highlighted"
+                  cx="150"
+                  cy="150"
+                  r="58"
+                  stroke="rgba(226, 232, 240, 0.22)"
+                  stroke-width="1"
+                />
+                <circle
+                  id="ring-geo"
+                  class="orbit-ring"
+                  cx="150"
+                  cy="150"
+                  r="98"
+                  stroke="rgba(226, 232, 240, 0.14)"
+                  stroke-width="1"
+                  stroke-dasharray="3 5"
+                />
+                <ellipse
+                  id="ring-cislunar"
+                  class="orbit-ring"
+                  cx="215"
+                  cy="150"
+                  rx="168"
+                  ry="112"
+                  transform="rotate(-12 215 150)"
+                  stroke="rgba(226, 232, 240, 0.14)"
+                  stroke-width="1"
+                />
+
+                <!-- Earth Sphere -->
+                <circle cx="150" cy="150" r="28" fill="#1b2430" stroke="rgba(242,244,247,0.35)" stroke-width="1.2" />
+                <path
+                  d="M126 142 C142 132, 162 134, 174 146"
+                  stroke="#dfc099"
+                  stroke-opacity="0.55"
+                  stroke-width="1"
+                />
+
+                <!-- Lunar Target Node -->
+                <circle cx="368" cy="116" r="10" fill="#232d3b" stroke="rgba(223,192,153,0.45)" stroke-width="1" />
+                <text x="368" y="139" text-anchor="middle" fill="#7c8a9b" font-size="8" font-family="JetBrains Mono, monospace">L1 / LUNA</text>
+
+                <!-- Active Craft Marker -->
+                <g id="craftMarker" transform="translate(208, 150)">
+                  <circle r="7" fill="#dfc099" fill-opacity="0.18" />
+                  <circle r="3" fill="#dfc099" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="orbital-readout">
+              <div class="readout-cell">
+                <span class="readout-label">ALTITUDE</span>
+                <span class="readout-val" id="readoutAltitude">420 KM</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-label">DELTA-V BUDGET</span>
+                <span class="readout-val" id="readoutDeltaV">9.3 KM/S</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-label">PAYLOAD MASS</span>
+                <span class="readout-val" id="readoutPayload">28.5 T</span>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-label">TRANSIT WINDOW</span>
+                <span class="readout-val" id="readoutTransit">8.5 MIN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Telemetry & Program Metrics -->
+    <section class="section section-telemetry" id="telemetry">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">03 / FLIGHT READINESS</span>
+            <h2 class="section-title">
+              Verified benchmarks <span class="accent-gold">on the pad.</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="telemetry-grid reveal">
+          <div class="telemetry-card">
+            <span class="telemetry-index">01 // PAYLOAD</span>
+            <div class="telemetry-number" data-count="18.4" data-suffix=" t">18.4 t</div>
+            <p class="telemetry-label">Trans-Lunar Injection Capacity</p>
+            <p class="telemetry-sub">Single-launch reusable upper stage configuration</p>
+          </div>
+
+          <div class="telemetry-card">
+            <span class="telemetry-index">02 // GUIDANCE</span>
+            <div class="telemetry-number" data-count="99.94" data-suffix="%">99.94%</div>
+            <p class="telemetry-label">Autonomous Docking Precision</p>
+            <p class="telemetry-sub">Validated across 420 hardware-in-the-loop runs</p>
+          </div>
+
+          <div class="telemetry-card">
+            <span class="telemetry-index">03 // IMPULSE</span>
+            <div class="telemetry-number" data-count="410" data-suffix=" s">410 s</div>
+            <p class="telemetry-label">Vacuum Specific Impulse</p>
+            <p class="telemetry-sub">Full-flow staged combustion methalox engine</p>
+          </div>
+
+          <div class="telemetry-card">
+            <span class="telemetry-index">04 // SCHEDULE</span>
+            <div class="telemetry-number accent-gold">Q3 2027</div>
+            <p class="telemetry-label">Aurelia-01 Deployment</p>
+            <p class="telemetry-sub">Initial ring truss launch from SLC-4E</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: About & Timeline -->
+    <section class="section section-about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-manifesto reveal">
+            <span class="eyebrow">04 / ARCHITECTURE MANIFESTO</span>
+            <h2 class="section-title">
+              Space infrastructure should endure like <span class="accent-gold">monuments.</span>
+            </h2>
+            <blockquote class="manifesto-quote">
+              “For seventy years, humanity treated orbit as a temporary expedition. Spaceform builds
+              permanent civic architecture in vacuum—structures quiet, resilient, and monumental
+              enough to outlast the century.”
+            </blockquote>
+            <p class="about-copy">
+              Founded by propulsion architects and structural engineers in Hawthorne and Vandenberg,
+              Spaceform unifies heavy-lift cryogenics, autonomous robotics, and lunar surface
+              construction under a single disciplined program.
+            </p>
+          </div>
+
+          <div class="timeline-panel reveal">
+            <span class="eyebrow">PROGRAM ROADMAP</span>
+            <div class="timeline-list">
+              <div class="timeline-item is-complete">
+                <span class="timeline-year">2024</span>
+                <div class="timeline-content">
+                  <h4>Program Founding &amp; Cryo Test Stand</h4>
+                  <p>Commissioned Mojave horizontal test bay and sub-scale thruster trials.</p>
+                </div>
+              </div>
+              <div class="timeline-item is-complete">
+                <span class="timeline-year">2025</span>
+                <div class="timeline-content">
+                  <h4>Helios-V Full-Duration Static Fire</h4>
+                  <p>Completed 320-second gimballed hot-fire campaign with zero boiloff tank.</p>
+                </div>
+              </div>
+              <div class="timeline-item is-active">
+                <span class="timeline-year">2026</span>
+                <div class="timeline-content">
+                  <h4>Pathfinder Autonomous Rendezvous</h4>
+                  <p>In-orbit truss mating demonstration at 51.6° inclination.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-year">2027</span>
+                <div class="timeline-content">
+                  <h4>Aurelia-01 &amp; Selena Gate</h4>
+                  <p>First spinning habitat ring operational; lunar south-pole relay manifest.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Contact & Payload Manifest -->
+    <section class="section section-contact" id="contact">
+      <div class="horizon-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <span class="eyebrow">05 / PAYLOAD &amp; PARTNERSHIPS</span>
+            <h2 class="section-title">
+              Reserve your <span class="accent-gold">launch window.</span>
+            </h2>
+            <p class="section-lead">
+              Accepting commercial research payloads, cislunar logistics partnerships, and senior
+              propulsion engineering inquiries for 2027–2028 manifests.
+            </p>
+
+            <div class="contact-details">
+              <div class="detail-row">
+                <span class="detail-label">DIRECT DISPATCH</span>
+                <button type="button" class="copy-email-btn" id="copyEmailBtn">
+                  <span>nikola36900@gmail.com</span>
+                  <span class="copy-hint" id="copyHint">COPY</span>
+                </button>
+              </div>
+              <div class="detail-row">
+                <span class="detail-label">LAUNCH COMPLEX</span>
+                <span class="detail-val">34.7420° N, 120.5724° W · VANDENBERG SLC-4E</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="inquiryForm" novalidate>
+            <div class="form-auth-bar" id="formAuthBar">
+              <div class="form-auth-copy">
+                <span class="detail-label">GOOGLE IDENTITY</span>
+                <span class="form-auth-status" id="formAuthStatus">
+                  Sign in with Google to auto-fill &amp; verify your inquiry
+                </span>
+              </div>
+              <div class="form-auth-controls">
+                <div id="gisButtonContainer"></div>
+                <button type="button" class="auth-pill" id="formGoogleBtn">
+                  <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M21.8 12.23c0-.7-.06-1.4-.19-2.07H12v3.92h5.5a4.7 4.7 0 0 1-2.04 3.08v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.49Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M12 22c2.76 0 5.08-.91 6.77-2.47l-3.3-2.56c-.92.61-2.09.98-3.47.98-2.66 0-4.92-1.8-5.73-4.22H2.86v2.64A10 10 0 0 0 12 22Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M6.27 13.73A6.01 6.01 0 0 1 5.95 12c0-.6.11-1.18.32-1.73V7.63H2.86A10 10 0 0 0 2 12c0 1.61.39 3.14 1.07 4.37l3.2-2.64Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.07 2.99 14.76 2 12 2A10 10 0 0 0 2.86 7.63l3.41 2.64C7.08 7.85 9.34 6.05 12 6.05Z"
+                    />
+                  </svg>
+                  <span>CONTINUE WITH GOOGLE</span>
+                </button>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="orgName">ORGANIZATION / NAME</label>
+              <input
+                type="text"
+                id="orgName"
+                name="orgName"
+                placeholder="e.g. Meridian Orbital Labs"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="emailInput">RETURN TELEMETRY EMAIL</label>
+              <input
+                type="email"
+                id="emailInput"
+                name="emailInput"
+                placeholder="lead@organization.org"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="missionSelect">TARGET PROGRAM</label>
+              <select id="missionSelect" name="missionSelect">
+                <option value="Aurelia-01 (LEO Habitat)">Aurelia-01 — Orbital Ring Habitat</option>
+                <option value="Helios-V (Cislunar Tug)">Helios-V — Cislunar Transfer Vehicle</option>
+                <option value="Selena Gate (Lunar Relay)">Selena Gate — Lunar South-Pole Relay</option>
+                <option value="Engineering & Careers">Engineering &amp; Program Careers</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="briefInput">PAYLOAD MASS / MISSION BRIEF</label>
+              <textarea
+                id="briefInput"
+                name="briefInput"
+                rows="3"
+                placeholder="Specify payload mass (kg), target inclination, or partnership scope..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="cta-circle-link submit-btn" id="submitInquiryBtn">
+                <span class="cta-circle" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M4 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
+                      stroke="currentColor"
+                      stroke-width="1.25"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span class="cta-label" id="submitBtnLabel">TRANSMIT INQUIRY</span>
+              </button>
+              <div class="form-feedback-wrap">
+                <span class="form-feedback" id="formFeedback" role="status" aria-live="polite"></span>
+                <a class="mailto-fallback" id="mailtoFallback" href="#" hidden>OPEN IN GMAIL / MAIL APP →</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-wordmark">SPACEFORM</span>
+        <span class="footer-copy">© 2026 SPACEFORM AEROSPACE INC. ALL RIGHTS RESERVED.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#missions">MISSIONS</a>
+        <a href="#systems">SYSTEMS</a>
+        <a href="#telemetry">TELEMETRY</a>
+        <a href="#about">ABOUT</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mission Dossier Modal -->
+  <div class="dossier-modal" id="dossierModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="dossier-backdrop" id="modalBackdrop"></div>
+    <div class="dossier-panel">
+      <button type="button" class="dossier-close" id="modalClose" aria-label="Close mission dossier">×</button>
+      <div class="dossier-media">
+        <img id="modalImage" src="" alt="" />
+        <span class="mission-badge" id="modalBadge"></span>
+      </div>
+      <div class="dossier-content">
+        <span class="eyebrow" id="modalCode"></span>
+        <h3 class="dossier-title" id="modalTitle"></h3>
+        <p class="dossier-desc" id="modalDesc"></p>
+
+        <div class="dossier-specs" id="modalSpecs"></div>
+
+        <div class="dossier-actions">
+          <button type="button" class="cta-circle-link" id="modalReserveBtn">
+            <span class="cta-circle" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M4 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5"
+                  stroke="currentColor"
+                  stroke-width="1.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="cta-label">RESERVE PAYLOAD SLOT</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google OAuth Setup Modal (shown when googleClientId is not yet set) -->
+  <div class="dossier-modal" id="googleSetupModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="googleSetupTitle">
+    <div class="dossier-backdrop" id="googleSetupBackdrop"></div>
+    <div class="setup-panel">
+      <button type="button" class="dossier-close" id="googleSetupClose" aria-label="Close Google Login setup">×</button>
+      <span class="eyebrow">GOOGLE IDENTITY SERVICES // OAUTH 2.0</span>
+      <h3 class="dossier-title" id="googleSetupTitle">Connect your Google Client ID</h3>
+      <p class="dossier-desc">
+        Real Google Sign-In requires a Google Cloud OAuth 2.0 Web Client ID authorized for
+        <code>http://localhost:8765</code> (and your live domain). Paste it below or save it in
+        <code>config.js</code> to activate instant one-tap Google Login.
+      </p>
+      <div class="setup-steps">
+        <p>1. Open Google Cloud Console → APIs &amp; Services → Credentials → Create OAuth Client ID (Web Application).</p>
+        <p>2. Add <code>http://localhost:8765</code> under Authorized JavaScript origins.</p>
+        <p>3. Paste the Client ID below:</p>
+      </div>
+      <form id="googleClientIdForm" class="setup-form">
+        <input
+          type="text"
+          id="clientIdInput"
+          placeholder="1234567890-abcdef.apps.googleusercontent.com"
+          autocomplete="off"
+          required
+        />
+        <div class="setup-actions">
+          <button type="submit" class="auth-pill auth-pill-gold">ACTIVATE GOOGLE LOGIN</button>
+          <span class="form-feedback" id="setupFeedback"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
